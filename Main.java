@@ -1,14 +1,11 @@
-// Arquivo: Main.java
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         
-        // Inicia obrigatoriamente com a assinatura base
         Assinatura minhaAssinatura = new AssinaturaBase();
         
-        // Variáveis de controle para garantir que pacotes não sejam repetidos
         boolean temPacote1 = false;
         boolean temPacote2 = false;
         boolean temPacote3 = false;
@@ -28,8 +25,13 @@ public class Main {
             System.out.println("5 - Adicionar Pacote 5: Cash Back (R$ 19,99)");
             System.out.println("0 - Finalizar Assinatura");
             System.out.print("Escolha uma opção: ");
-            
-            opcao = scanner.nextInt();
+
+            if (scanner.hasNextInt()) {
+                opcao = scanner.nextInt();
+            } else {
+                scanner.next(); 
+                opcao = -1;
+            }
 
             switch (opcao) {
                 case 1:
